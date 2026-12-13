@@ -1,6 +1,22 @@
 # Inteligência documental
 
+[![Validação em main](https://github.com/ocezao/inteligencia-documental/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ocezao/inteligencia-documental/actions/workflows/ci.yml)
+
 Aplicação RAG para consultar documentos indexados e conferir as referências que acompanham uma resposta. A interface exibe os trechos recuperados antes do primeiro token, permitindo comparar a resposta com a evidência usada pelo modelo.
+
+[Referências em português](https://github.com/ocezao/inteligencia-documental/commit/b1366df5d8d3dd4908523a373cf1599ca6d27ec1) · [Citações agrupadas](https://github.com/ocezao/inteligencia-documental/commit/5860774704f604c93b8d34c5d57226d99ab78bcf) · [Testes](backend/tests/test_references.py) · [Execução de referência](https://github.com/ocezao/inteligencia-documental/actions/runs/49121144284)
+
+## Como conferir uma resposta em streaming
+
+A indexação e a busca híbrida já existiam na base. A adaptação acrescenta instruções em português e confere as citações quando termina a geração. O servidor espera o último token porque um marcador pode chegar dividido em dois eventos.
+
+| Uma única fonte no turno | Evento de referências | Leitura |
+| --- | --- | --- |
+| `Dez dias [1].` | `matched` | O índice existe. Ainda é preciso ler o trecho. |
+| `Dez dias [1, 8].` | `invalid` | O índice 1 existe e o 8 está fora da lista atual. |
+| `Dez dias.` | `missing` | A resposta não cita o trecho recuperado. |
+
+No [teste HTTP](backend/tests/test_references.py), o histórico já contém `[8]`. A resposta chega dividida entre `[1,` e ` 8]`. O endpoint entrega `sources`, os tokens, `references` e só então `done`. Banco, recuperação e modelo são simulados. A conferência cobre índices numéricos de até nove dígitos, isolados ou separados por vírgula. Intervalos, citações em linguagem natural e veracidade factual ficam fora dessa verificação.
 
 ## Arquitetura
 
@@ -53,7 +69,7 @@ Abra http://localhost:3000, informe o token em configurações de conexão e esc
 
 ## Validação
 
-Com Python 3.12 e Node.js 24, a suíte do backend registrou 48 testes aprovados. Seis cobrem a conferência de referências, incluindo uma citação quebrada entre tokens com recuperação, banco e modelo simulados. O frontend passou na checagem de tipos, no build de produção e no `npm audit` após a atualização para Next.js 16 e React 19, com zero alertas reportados naquele lockfile.
+Com Python 3.12, a suíte do backend registrou 52 testes aprovados. Dez cobrem a conferência de referências, incluindo uma citação quebrada entre tokens com recuperação, banco e modelo simulados. O frontend com Next.js 16 e React 19 passou na checagem de tipos e no build de produção com Node.js 24.
 
 Para repetir as verificações em terminais POSIX, parta da raiz do repositório.
 
@@ -62,6 +78,7 @@ cd backend
 python -m venv .venv
 . .venv/bin/activate
 python -m pip install -r requirements.txt -r requirements-dev.txt
+python -m pytest tests/test_references.py -q
 python -m pytest tests -q
 cd ../frontend
 npm ci
