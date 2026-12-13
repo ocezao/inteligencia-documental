@@ -33,7 +33,8 @@ TRECHOS:
 
 def audit_references(answer: str, source_count: int) -> dict:
     """Compare numeric markers against the ordered chunks sent in this turn."""
-    cited = {int(marker) for marker in re.findall(r"\[([0-9]{1,9})\]", answer)}
+    groups = re.findall(r"\[([0-9]{1,9}(?:[ \t]*,[ \t]*[0-9]{1,9})*)\]", answer)
+    cited = {int(marker) for group in groups for marker in group.split(",")}
     valid = {number for number in cited if 1 <= number <= source_count}
     invalid = cited - valid
     if invalid:
