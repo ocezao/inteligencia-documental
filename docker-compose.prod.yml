@@ -32,8 +32,8 @@ services:
       ALLOWED_ORIGINS: ${ALLOWED_ORIGINS:-http://localhost:3000}
       ENVIRONMENT: production
       LOG_LEVEL: INFO
-      # Shared bearer token for the API (empty = no auth). Set this in prod.
-      API_AUTH_TOKEN: ${API_AUTH_TOKEN:-}
+      # Require authentication before exposing the API.
+      API_AUTH_TOKEN: ${API_AUTH_TOKEN:?Defina API_AUTH_TOKEN}
       RATE_LIMIT_PER_MINUTE: ${RATE_LIMIT_PER_MINUTE:-120}
       RATE_LIMIT_GRAPH_PER_MINUTE: ${RATE_LIMIT_GRAPH_PER_MINUTE:-30}
       ENTITY_MAX_CONCURRENCY: ${ENTITY_MAX_CONCURRENCY:-2}
