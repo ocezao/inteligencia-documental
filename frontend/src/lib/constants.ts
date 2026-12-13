@@ -72,16 +72,7 @@ export const ALLOWED_EXTENSIONS = [".pdf", ".docx", ".html", ".htm", ".pptx", ".
 export const ACCEPT_ATTR = ALLOWED_EXTENSIONS.join(",");
 
 export const SUGGESTED_PROMPTS = [
-  {
-    title: "Summarize a document",
-    text: "Summarize the key points of my uploaded documents.",
-  },
-  {
-    title: "Find specifics",
-    text: "What dates, numbers or names are mentioned in my documents?",
-  },
-  {
-    title: "Compare sources",
-    text: "Compare the topics covered across my indexed files.",
-  },
+  { title: "Resumir documentos", text: "Quais são os pontos centrais dos documentos? Cite os trechos." },
+  { title: "Localizar prazos", text: "Quais datas e prazos aparecem nas fontes?" },
+  { title: "Comparar fontes", text: "Em quais pontos os documentos concordam ou divergem?" },
 ];

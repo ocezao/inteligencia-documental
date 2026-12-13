@@ -1,6 +1,6 @@
 "use client";
 
-import { MessageSquare, History, Database, Upload, Settings } from "lucide-react";
+import { BookOpenCheck, MessageSquare, History, Database, Upload, Settings } from "lucide-react";
 import SidebarIcon from "./SidebarIcon";
 import { useViewStore, type ActiveView } from "@/stores/viewStore";
 import { useChatStore } from "@/stores/chatStore";
@@ -11,9 +11,9 @@ const ITEMS: {
   label: string;
 }[] = [
   { view: "chat", icon: MessageSquare, label: "Chat" },
-  { view: "history", icon: History, label: "History" },
-  { view: "knowledge", icon: Database, label: "Knowledge Base" },
-  { view: "upload", icon: Upload, label: "Upload Documents" },
+  { view: "history", icon: History, label: "Histórico" },
+  { view: "knowledge", icon: Database, label: "Base de conhecimento" },
+  { view: "upload", icon: Upload, label: "Enviar documentos" },
 ];
 
 export default function Sidebar() {
@@ -38,21 +38,14 @@ export default function Sidebar() {
       <aside className="hidden h-dvh w-16 shrink-0 flex-col items-center border-r border-zinc-900 bg-zinc-950 py-4 md:flex">
         {/* Logo */}
         <div className="mb-6">
-          {/* mix-blend-screen drops the logo's black background into the dark theme */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/logo.png"
-            alt="RagUi"
-            className="h-9 w-auto rounded-md mix-blend-screen"
-            draggable={false}
-          />
+          <BookOpenCheck size={28} strokeWidth={1.5} className="text-teal-300" aria-label="Inteligência documental" />
         </div>
 
         <nav className="flex flex-col items-center gap-2">
           {/* New Chat */}
           <SidebarIcon
             icon={chatItem.icon}
-            label={messageCount > 0 ? "New Chat" : chatItem.label}
+            label={messageCount > 0 ? "Nova conversa" : chatItem.label}
             active={activeView === "chat"}
             onClick={() => (messageCount > 0 ? onNewChat() : setActiveView("chat"))}
           />
@@ -87,7 +80,7 @@ export default function Sidebar() {
         {[chatItem, ...ITEMS.filter((i) => i.view !== "chat"), { view: "settings" as ActiveView, icon: Settings, label: "Settings" }].map(
           ({ view, icon: Icon, label }) => {
             const isChat = view === "chat";
-            const showLabel = isChat && messageCount > 0 ? "New Chat" : label;
+            const showLabel = isChat && messageCount > 0 ? "Nova conversa" : label;
             return (
               <button
                 key={view}

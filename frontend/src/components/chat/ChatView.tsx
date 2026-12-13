@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ArrowDown, Database, Search, Sparkles, Zap } from "lucide-react";
+import { ArrowDown, Database, BookOpenCheck, Search, Sparkles, Zap } from "lucide-react";
 import MessageBubble from "./MessageBubble";
 import ChatInput from "./ChatInput";
 import { useChatStore } from "@/stores/chatStore";
@@ -105,6 +105,15 @@ export default function ChatView() {
             case "sources":
               attachSources(ev.chunks as ChunkSource[]);
               break;
+            case "references":
+              if (ev.status === "invalid") {
+                toast("error", `Referências fora da lista de fontes: ${ev.invalid.join(", ")}.`);
+              } else if (ev.status === "missing") {
+                toast("error", "A resposta não citou as fontes recuperadas.");
+              } else if (ev.status === "no_sources") {
+                toast("error", "Nenhum trecho foi recuperado para esta resposta.");
+              }
+              break;
             case "token":
               appendToLastAssistant(ev.content);
               break;
@@ -191,14 +200,9 @@ export default function ChatView() {
         {messages.length === 0 ? (
           /* Empty state */
           <div className="mx-auto flex h-full max-w-xl flex-col items-center justify-center px-4 pb-16">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/logo.png"
-              alt="RagUi"
-              className="mb-4 h-24 w-auto rounded-xl mix-blend-screen animate-fade-in"
-              draggable={false}
-            />
-            <p className="mb-8 text-sm text-zinc-500">Chat with your documents. Ask anything.</p>
+            <BookOpenCheck size={42} strokeWidth={1.5} className="mb-4 text-teal-300" aria-hidden />
+            <h1 className="mb-2 text-2xl font-semibold tracking-tight text-zinc-100">Inteligência documental</h1>
+            <p className="mb-8 text-sm text-zinc-500">Consulte seus documentos e confira as fontes de cada resposta.</p>
             <div className="grid w-full gap-2.5">
               {SUGGESTED_PROMPTS.map((p) => (
                 <button
@@ -218,7 +222,7 @@ export default function ChatView() {
               onClick={() => setActiveView("upload")}
               className="mt-6 text-xs font-medium text-zinc-500 underline decoration-zinc-700 underline-offset-4 transition-colors hover:text-zinc-300"
             >
-              Upload documents to get started →
+              Envie documentos para começar →
             </button>
           </div>
         ) : (

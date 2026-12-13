@@ -42,6 +42,7 @@ export interface Message {
 export type SSEEvent =
   | { type: "session"; session_id: string; title?: string }
   | { type: "sources"; chunks: ChunkSource[] }
+  | { type: "references"; status: "matched" | "missing" | "invalid" | "no_sources"; valid: number[]; invalid: number[] }
   | { type: "token"; content: string }
   | { type: "title"; title: string }
   | { type: "error"; message: string }

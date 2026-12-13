@@ -52,7 +52,7 @@ class ChatMessage(BaseModel):
 
 class ChatRequest(BaseModel):
     session_id: Optional[str] = None
-    messages: list[ChatMessage]
+    messages: list[ChatMessage] = Field(min_length=1)
     config: ChatConfig = ChatConfig()
 
 

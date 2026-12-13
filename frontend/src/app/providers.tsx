@@ -23,7 +23,7 @@ function ActiveScreen() {
   const scrollWrap =
     "h-dvh flex-1 overflow-y-auto pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0";
 
-  const views: Record<ActiveView, JSX.Element> = {
+  const views: Record<ActiveView, React.JSX.Element> = {
     chat: <ChatView />,
     upload: (
       <div className={scrollWrap}>

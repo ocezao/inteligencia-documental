@@ -1,6 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  turbopack: { root: __dirname },
   // Standalone output slims the production Docker image (~300MB less node_modules).
   // Enabled only for container builds so local dev/`next start` stays unchanged.
   output: process.env.NEXT_OUTPUT_MODE === "standalone" ? "standalone" : undefined,

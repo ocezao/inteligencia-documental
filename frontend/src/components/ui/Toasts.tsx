@@ -3,7 +3,7 @@
 import { AlertCircle, CheckCircle2, Info, X } from "lucide-react";
 import { useToastStore, type ToastKind } from "@/stores/toastStore";
 
-const ICONS: Record<ToastKind, JSX.Element> = {
+const ICONS: Record<ToastKind, React.JSX.Element> = {
   success: <CheckCircle2 size={16} className="text-emerald-400" />,
   error: <AlertCircle size={16} className="text-red-400" />,
   info: <Info size={16} className="text-zinc-400" />,

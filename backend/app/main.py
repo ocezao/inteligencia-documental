@@ -40,7 +40,7 @@ def create_app() -> FastAPI:
     settings = get_settings()
 
     app = FastAPI(
-        title="RagUi",
+        title="Inteligência documental",
         version="1.0.0",
         description="Retrieval-Augmented Generation UI backend",
         lifespan=lifespan,

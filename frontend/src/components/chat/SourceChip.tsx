@@ -38,7 +38,7 @@ export default function SourceChip({ index, source }: SourceChipProps) {
       >
         <FileText size={11} className="shrink-0 text-zinc-500" />
         <span className="truncate">
-          Source {index}
+          Fonte {index}
           {pages ? ` · ${pages}` : ""}
         </span>
         {typeof source.similarity === "number" && (
@@ -46,14 +46,14 @@ export default function SourceChip({ index, source }: SourceChipProps) {
         )}
       </button>
 
-      <Modal open={open} onClose={() => setOpen(false)} title={heading ?? `Source ${index}`}>
+      <Modal open={open} onClose={() => setOpen(false)} title={heading ?? `Fonte ${index}`}>
         <div className="space-y-3">
           {source.page_range?.length ? (
             <div className="flex flex-wrap gap-2 text-[11px] text-zinc-400">
               <span className="rounded-md bg-zinc-800 px-2 py-1">
-                Pages: {source.page_range.join(", ")}
+                Páginas: {source.page_range.join(", ")}
               </span>
-              <span className="rounded-md bg-zinc-800 px-2 py-1">Chunk #{source.id}</span>
+              <span className="rounded-md bg-zinc-800 px-2 py-1">Trecho #{source.id}</span>
               {typeof source.token_count === "number" && (
                 <span className="rounded-md bg-zinc-800 px-2 py-1">{source.token_count} tokens</span>
               )}
@@ -66,7 +66,7 @@ export default function SourceChip({ index, source }: SourceChipProps) {
             onClick={viewInGraph}
             className="flex items-center gap-1.5 rounded-lg border border-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-400 transition-colors hover:border-teal-900/60 hover:text-teal-300"
           >
-            <Waypoints size={13} /> View chunk in knowledge graph
+            <Waypoints size={13} /> Ver trecho no grafo
           </button>
         </div>
       </Modal>
